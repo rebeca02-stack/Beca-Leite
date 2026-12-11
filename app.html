@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eras Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+  body { font-family: Verdana, sans-serif; background:#f6f2fa; color:#1a1a1a; margin:0; padding:1rem; text-align:center; }
+  h1 { font-family: 'Poppins', Verdana, sans-serif; color:#3b2a63; margin:.3rem 0; }
+  #wrap { max-width:560px; margin:0 auto; background:#fff; border-top:10px solid #3b2a63; border-radius:8px; padding:1.2rem; box-shadow:0 2px 8px rgba(0,0,0,.15); transition:border-color .3s; }
+  #song { font-family: 'Poppins', Verdana, sans-serif; font-size:1.7rem; color:#3b2a63; margin:.6rem 0 1rem; }
+  .opt { display:block; width:100%; margin:.4rem 0; padding:.7rem; font-size:1rem; background:#fff; color:#1a1a1a; border:2px solid #3b2a63; border-radius:6px; cursor:pointer; }
+  .opt:disabled { cursor:default; }
+  .good { background:#d8f0dc; border-color:#1f7a3a; }
+  .bad { background:#f8d9d9; border-color:#a4161a; }
+  .go { padding:.6rem 1.4rem; font-size:1rem; background:#3b2a63; color:#fff; border:0; border-radius:6px; cursor:pointer; margin-top:.8rem; }
+  .chip { display:inline-block; padding:.2rem .7rem; border-radius:20px; color:#fff; font-weight:bold; }
+  #bar { height:8px; background:#e5def0; border-radius:4px; margin-bottom:.8rem; }
+  #bar div { height:100%; width:0; background:#a24b8f; border-radius:4px; transition:width .3s; }
+  table { margin:.8rem auto; border-collapse:collapse; font-size:.9rem; text-align:left; }
+  td { padding:.2rem .6rem; border-bottom:1px solid #e5def0; }
+  a { color:#4a2f86; }
+</style>
+</head>
+<body>
+<h1>The Eras Quiz</h1>
+<div id="wrap">
+  <div id="bar"><div></div></div>
+  <div id="main"></div>
+</div>
+<p>Best score: <strong id="best">0</strong> / 10 &middot; <a href="app2.html">Try Eras Match</a> &middot; <a href="scratch.html">Back to scratch page</a></p>
+<script>
+const ALBUMS = [
+  ['Taylor Swift','#2a9d8f'],['Fearless','#c9a227'],['Speak Now','#7b3fa0'],['Red','#a4161a'],
+  ['1989','#4aa3df'],['reputation','#1a1a1a'],['Lover','#e75a9c'],['folklore','#7a7a7a'],
+  ['evermore','#a0522d'],['Midnights','#1b2a5c'],['The Tortured Poets Department','#5c4f45'],['The Life of a Showgirl','#d9702a']
+];
+const SONGS = [
+ ['Tim McGraw',0],['Teardrops on My Guitar',0],['Our Song',0],['Picture to Burn',0],
+ ['Love Story',1],['You Belong with Me',1],['Fifteen',1],['White Horse',1],
+ ['Mean',2],['Back to December',2],['Enchanted',2],['Dear John',2],['Sparks Fly',2],
+ ['All Too Well',3],['I Knew You Were Trouble',3],['22',3],['Begin Again',3],
+ ['Shake It Off',4],['Blank Space',4],['Style',4],['Bad Blood',4],['Wildest Dreams',4],['Out of the Woods',4],
+ ['Look What You Made Me Do',5],['Delicate',5],['Getaway Car',5],['Gorgeous',5],['Don\u2019t Blame Me',5],
+ ['Cruel Summer',6],['Lover',6],['The Man',6],['Cornelia Street',6],['Paper Rings',6],
+ ['cardigan',7],['august',7],['exile',7],['betty',7],['the 1',7],['seven',7],
+ ['willow',8],['champagne problems',8],['no body, no crime',8],['tolerate it',8],['marjorie',8],
+ ['Anti-Hero',9],['Lavender Haze',9],['Karma',9],['Bejeweled',9],['Maroon',9],['Mastermind',9],
+ ['Fortnight',10],['Down Bad',10],['So Long, London',10],['But Daddy I Love Him',10],
+ ['The Fate of Ophelia',11],['Opalite',11]
+];
+const N = 10;
+const $ = id => document.getElementById(id), main = $('main'), wrap = $('wrap');
+let qs, i, score, streak, bestStreak, log, best = 0;
+try { best = parseInt(localStorage.getItem('eras_best')) || 0; } catch (e) {}
+$('best').textContent = best;
+const shuffle = a => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+
+function start() {
+  qs = shuffle(SONGS).slice(0, N); i = 0; score = 0; streak = 0; bestStreak = 0; log = [];
+  wrap.style.borderTopColor = '#3b2a63'; ask();
+}
+function ask() {
+  $('bar').firstChild.style.width = (i / N * 100) + '%';
+  const [song, correct] = qs[i];
+  const others = shuffle(ALBUMS.map((a, k) => k).filter(k => k !== correct)).slice(0, 3);
+  const opts = shuffle([correct, ...others]);
+  main.innerHTML = '<p>Question ' + (i + 1) + ' of ' + N + ' &middot; Streak: ' + streak + '</p>' +
+    '<p>Which album is this song from?</p><div id="song"></div><div id="opts"></div><div id="fb"></div>';
+  $('song').textContent = song;
+  opts.forEach(k => {
+    const b = document.createElement('button'); b.className = 'opt'; b.textContent = ALBUMS[k][0];
+    b.onclick = () => answer(k, correct, b); $('opts').appendChild(b);
+  });
+}
+function answer(pick, correct, btn) {
+  const ok = pick === correct;
+  document.querySelectorAll('.opt').forEach(b => { b.disabled = true; if (b.textContent === ALBUMS[correct][0]) b.classList.add('good'); });
+  if (ok) { score++; streak++; bestStreak = Math.max(bestStreak, streak); } else { btn.classList.add('bad'); streak = 0; }
+  log.push([qs[i][0], correct, ok]);
+  wrap.style.borderTopColor = ALBUMS[correct][1];
+  const chipColor = ALBUMS[correct][1];
+  $('fb').innerHTML = '<p>' + (ok ? 'Yes!' : 'Not quite.') + ' It\u2019s from <span class="chip" style="background:' + chipColor + ';' + (correct === 1 ? 'color:#1a1a1a' : '') + '">' + ALBUMS[correct][0] + '</span></p>' +
+    '<button class="go" id="next">' + (i === N - 1 ? 'See my results' : 'Next song') + '</button>';
+  $('next').onclick = () => { i++; i < N ? ask() : finish(); };
+}
+function finish() {
+  $('bar').firstChild.style.width = '100%';
+  if (score > best) { best = score; try { localStorage.setItem('eras_best', best); } catch (e) {} $('best').textContent = best; }
+  const rank = score >= 9 ? 'Certified Swiftie' : score >= 7 ? 'Superfan' : score >= 4 ? 'Casual Listener' : 'Just Starting Your Eras';
+  const rows = log.map(l => '<tr><td>' + (l[2] ? '\u2713' : '\u2717') + '</td><td>' + l[0].replace(/&/g, '&amp;') + '</td><td>' + ALBUMS[l[1]][0] + '</td></tr>').join('');
+  main.innerHTML = '<h2 style="font-family:'Poppins',Verdana,sans-serif;color:#3b2a63;margin:.2rem">' + rank + '</h2>' +
+    '<p>You placed <strong>' + score + ' of ' + N + '</strong> songs. Longest streak: ' + bestStreak + '.</p><table>' + rows + '</table>' +
+    '<button class="go" id="again">Play again</button>';
+  $('again').onclick = start;
+}
+start();
+</script>
+</body>
+</html>

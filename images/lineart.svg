@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640">
+<g fill="none" stroke="#7d6aa6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".45">
+  <g transform="translate(150 190) rotate(-35)">
+    <ellipse cx="0" cy="62" rx="54" ry="46"/><ellipse cx="0" cy="0" rx="40" ry="33"/>
+    <circle cx="0" cy="38" r="15"/><path d="M-7 -30V-170M7 -30V-170"/><rect x="-11" y="-205" width="22" height="35" rx="5"/>
+    <path d="M-30 96h60"/><path d="M-5 -60h10M-5 -90h10M-5 -120h10M-5 -150h10"/>
+  </g>
+  <g transform="translate(470 120) rotate(20)">
+    <rect x="-20" y="-40" width="40" height="64" rx="20"/><path d="M-20 -14h40M-20 0h40"/><path d="M-30 6a30 30 0 0 0 60 0M0 36v70M-22 106h44"/>
+  </g>
+  <polygon points="320,60 328,84 354,84 333,99 341,124 320,109 299,124 307,99 286,84 312,84"/>
+  <polygon points="540,420 546,438 566,438 550,449 556,468 540,457 524,468 530,449 514,438 534,438"/>
+  <polygon points="90,520 95,534 110,534 98,543 103,557 90,548 77,557 82,543 70,534 85,534"/>
+  <path d="M400 330c-30-34-80-2-50 32l50 46 50-46c30-34-20-66-50-32z"/>
+  <path d="M250 400l0 80M250 400l50-12v80"/><circle cx="236" cy="482" r="14"/><circle cx="286" cy="470" r="14"/>
+  <path d="M560 280v-8M560 296v-8M552 288h-8M576 288h-8"/><path d="M200 330v-10M200 350v-10M190 340h-10M220 340h-10"/>
+  <path d="M60 330c20-20 40 20 60 0s40 20 60 0"/><path d="M430 560c20-20 40 20 60 0s40 20 60 0"/>
+  <path d="M330 590v-8M330 606v-8M322 598h-8M346 598h-8"/><path d="M40 90v-8M40 106v-8M32 98h-8M56 98h-8"/>
+</g>
+</svg>

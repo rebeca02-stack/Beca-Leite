@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Line drawing of an acoustic guitar surrounded by stars and music notes">
+<rect width="400" height="300" fill="#efe9f7"/>
+<g fill="none" stroke="#3b2a63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="translate(170 180) rotate(-30)">
+    <ellipse cx="0" cy="55" rx="62" ry="52"/><ellipse cx="0" cy="-8" rx="46" ry="38"/><circle cx="0" cy="32" r="17"/>
+    <path d="M-8 -45V-190M8 -45V-190"/><rect x="-13" y="-228" width="26" height="40" rx="6"/><path d="M-34 92h68"/>
+  </g>
+  <polygon points="320,50 328,74 354,74 333,89 341,114 320,99 299,114 307,89 286,74 312,74" stroke="#a24b8f"/>
+  <polygon points="350,200 355,214 370,214 358,223 363,237 350,228 337,237 342,223 330,214 345,214" stroke="#a24b8f"/>
+  <path d="M290 250v-50l36-9v50" stroke="#a24b8f"/><circle cx="278" cy="252" r="12" stroke="#a24b8f"/><circle cx="314" cy="243" r="12" stroke="#a24b8f"/>
+</g>
+</svg>
