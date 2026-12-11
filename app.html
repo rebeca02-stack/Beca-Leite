@@ -90,7 +90,7 @@ function finish() {
   if (score > best) { best = score; try { localStorage.setItem('eras_best', best); } catch (e) {} $('best').textContent = best; }
   const rank = score >= 9 ? 'Certified Swiftie' : score >= 7 ? 'Superfan' : score >= 4 ? 'Casual Listener' : 'Just Starting Your Eras';
   const rows = log.map(l => '<tr><td>' + (l[2] ? '\u2713' : '\u2717') + '</td><td>' + l[0].replace(/&/g, '&amp;') + '</td><td>' + ALBUMS[l[1]][0] + '</td></tr>').join('');
-  main.innerHTML = '<h2 style="font-family:'Poppins',Verdana,sans-serif;color:#3b2a63;margin:.2rem">' + rank + '</h2>' +
+  main.innerHTML = '<h2 style="font-family:Poppins,Verdana,sans-serif;color:#3b2a63;margin:.2rem">' + rank + '</h2>' +
     '<p>You placed <strong>' + score + ' of ' + N + '</strong> songs. Longest streak: ' + bestStreak + '.</p><table>' + rows + '</table>' +
     '<button class="go" id="again">Play again</button>';
   $('again').onclick = start;
